@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NISECLAT | Natural Beauty & Care</title>
+<style>
+:root{
+ --bg:#faf8f4;--white:#fff;--ink:#28251f;
+ --muted:#817b70;--gold:#b69a65;--gold2:#d8c39a;
+ --line:#eee8dd;--beige:#f1ece3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{background:#28251f;color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:1px}
+header{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;font-size:28px;letter-spacing:4px;font-weight:bold}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:27px}
+nav a{text-decoration:none;color:var(--ink);font-size:13px}
+nav a:hover{color:var(--gold)}
+.actions{display:flex;align-items:center;gap:12px}
+.iconbtn{border:0;background:none;font-size:21px;position:relative;color:var(--ink)}
+.count{position:absolute;top:-7px;right:-8px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;padding:3px 5px}
+.lang{border:1px solid var(--line);background:white;padding:8px;color:var(--ink)}
+.hero{min-height:530px;background:linear-gradient(90deg,rgba(30,27,22,.64),rgba(30,27,22,.04)),url('https://niseclat.com/assets/images/home-hero.png') center/cover;display:flex;align-items:center;padding:7%;color:white}
+.hero-content{max-width:520px}
+.eyebrow{font-size:12px;letter-spacing:4px;color:var(--gold2);margin-bottom:20px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);font-weight:normal;line-height:1.08;margin-bottom:20px}
+.hero p{line-height:1.8;color:#eee;margin-bottom:30px;max-width:420px}
+.btn{display:inline-block;background:var(--gold);color:white;border:0;padding:14px 25px;text-decoration:none;font-size:12px;letter-spacing:1px;transition:.2s}
+.btn:hover{background:#927747;transform:translateY(-2px)}
+section{padding:75px 7%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head small{color:var(--gold);letter-spacing:3px;font-size:11px}
+.section-head h2{font-family:Georgia,serif;font-weight:normal;font-size:38px;margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.filter{background:white;border:1px solid var(--line);padding:10px 17px;color:var(--muted);font-size:12px}
+.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.search{border:1px solid var(--line);background:white;padding:12px 15px;width:min(300px,100%);outline:none}
+.search:focus{border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:23px}
+.product{background:white;position:relative;overflow:hidden;border:1px solid var(--line);transition:.25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0000000c}
+.product-img{height:260px;position:relative;background:var(--beige);overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product:hover img{transform:scale(1.05)}
+.product-img img.crop{position:absolute;width:300%;height:auto;max-width:none;object-fit:unset;transition:none}
+.product:hover .product-img img.crop{transform:none}
+.tag{position:absolute;top:13px;left:13px;background:white;padding:7px 10px;font-size:10px;color:var(--gold)}
+.heart{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:white;font-size:18px}
+.heart.active{color:#c45b65}
+.product-info{padding:18px}
+.product-info small{color:var(--gold);font-size:10px;letter-spacing:1px}
+.product-info h3{font-family:Georgia,serif;font-size:19px;font-weight:normal;margin:9px 0}
+.product-info p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.price{font-weight:bold;font-size:15px}
+.add{background:var(--ink);color:white;border:0;padding:10px 13px;font-size:11px}
+.add:hover{background:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:45px;grid-column:1/-1}
+.about{background:#eee8dd;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover}
+.about h2{font:normal 43px Georgia,serif;margin:15px 0}
+.about p{color:#70695e;line-height:1.9;font-size:14px;margin-bottom:22px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
+.benefit{padding:28px 15px;background:white;border:1px solid var(--line)}
+.benefit .symbol{font-size:27px;color:var(--gold)}
+.benefit h3{font:normal 19px Georgia,serif;margin:14px 0}
+.benefit p{font-size:12px;color:var(--muted);line-height:1.6}
+.newsletter{background:#28251f;color:white;text-align:center;padding:65px 20px}
+.newsletter h2{font:normal 36px Georgia,serif;margin-bottom:12px}
+.newsletter p{color:#c8c1b5;font-size:13px;margin-bottom:23px}
+.newsletter form{display:flex;max-width:430px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:14px;border:0;outline:none}
+footer{background:#201e1a;color:white;padding:40px 7%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{color:#aaa;font-size:12px;margin-top:10px}
+footer a{color:#d8c39a;text-decoration:none;font-size:12px}
+.modal-bg{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:white;width:min(700px,100%);max-height:85vh;overflow:auto;padding:28px;position:relative}
+.close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:26px}
+.cart-row{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding:15px 0}
+.cart-row img{width:65px;height:65px;object-fit:cover}
+.cart-row h4{font:normal 17px Georgia,serif}
+.cart-row small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{border:1px solid var(--line);background:white;padding:3px 9px}
+.remove{margin-left:auto;border:0;background:none;color:#a44}
+.total{display:flex;justify-content:space-between;padding:20px 0;font-weight:bold}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.detail img{width:100%;height:300px;object-fit:cover}
+.detail h2{font:normal 30px Georgia,serif;margin:12px 0}
+.detail p{color:var(--muted);line-height:1.7;font-size:13px;margin-bottom:20px}
+.mobile-menu{display:none}
+body[dir="rtl"]{font-family:Arial,sans-serif}
+body[dir="rtl"] .tag{left:auto;right:13px}
+body[dir="rtl"] .heart{right:auto;left:12px}
+body[dir="rtl"] .close{right:auto;left:17px}
+body[dir="rtl"] .remove{margin-left:0;margin-right:auto}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
+@media(max-width:600px){
+ header{padding:0 4%;height:68px}.logo{font-size:22px}
+ nav{display:none}.hero{min-height:470px;padding:8%}
+ section{padding:55px 5%}.section-head h2{font-size:31px}
+ .products{gap:12px}.product-img{height:190px}
+ .product-info{padding:12px}.product-info h3{font-size:16px}
+ .about{grid-template-columns:1fr;gap:25px}.about img{height:280px}
+ .benefits{grid-template-columns:1fr}
+ .toolbar{align-items:stretch;flex-direction:column}
+ .search{width:100%}.detail{grid-template-columns:1fr}
+ .detail img{height:220px}
+ footer{padding:35px 5%}
+}
+</style>
+</head>
+<body>
+<div class="topbar" data-i18n="top">FREE SHIPPING ON ORDERS OVER 500 DH</div>
+<header>
+ <a href="#" class="logo" style="text-decoration:none;color:inherit">NISECLAT<span>.</span></a>
+ <nav>
+  <a href="#home" data-i18n="home">Home</a>
+  <a href="#shop" data-i18n="shop">Shop</a>
+  <a href="#about" data-i18n="about">About</a>
+  <a href="#contact" data-i18n="contact">Contact</a>
+ </nav>
+ <div class="actions">
+  <select class="lang" id="language" aria-label="Language">
+   <option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option>
+  </select>
+  <button class="iconbtn" onclick="openWishlist()" aria-label="Wishlist">♡<span class="count" id="wishCount">0</span></button>
+  <button class="iconbtn" onclick="openCart()" aria-label="Cart">♧<span class="count" id="cartCount">0</span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow" data-i18n="eyebrow">THE ART OF SELF CARE</div>
+  <h1 data-i18n="heroTitle">Discover Your Natural Glow</h1>
+  <p data-i18n="heroText">Explore our carefully selected collection of beauty and skincare essentials.</p>
+  <a href="#shop" class="btn" data-i18n="shopNow">DISCOVER THE COLLECTION</a>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="section-head">
+  <small data-i18n="collection">OUR COLLECTION</small>
+  <h2 data-i18n="featured">Featured Products</h2>
+  <p data-i18n="featuredText">Simple essentials for your daily care routine.</p>
+  <p data-i18n="priceNote" style="font-size:12px;color:var(--muted);margin-top:8px">Prix communiqués pour les produits, en DH.</p>
+ </div>
+ <div class="categories" id="categories">
+  <button class="filter active" data-cat="all" data-i18n="all">All</button>
+  <button class="filter" data-cat="skincare" data-i18n="skincare">Éclat</button>
+  <button class="filter" data-cat="hydration" data-i18n="hydration">Hydratation</button>
+  <button class="filter" data-cat="cleanse" data-i18n="cleanse">Nettoyage</button>
+  <button class="filter" data-cat="protection" data-i18n="protection">Protection</button>
+ </div>
+ <div class="toolbar">
+  <span id="resultCount"></span>
+  <input class="search" id="search" data-i18n-placeholder="search" placeholder="Search products...">
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+ <img src="https://niseclat.com/assets/images/story-nature.png" alt="NISECLAT natural beauty">
+ <div>
+  <small style="color:var(--gold);letter-spacing:3px" data-i18n="ourStory">OUR STORY</small>
+  <h2 data-i18n="aboutTitle">A Little More Care, Every Day.</h2>
+  <p data-i18n="aboutText">NISECLAT is a concept brand built around simple routines, thoughtful products and the little moments of self-care that make every day special.</p>
+  <a href="#shop" class="btn" data-i18n="explore">EXPLORE PRODUCTS</a>
+ </div>
+</section>
+
+<section>
+ <div class="section-head">
+  <small data-i18n="promise">THE NISECLAT PROMISE</small>
+  <h2 data-i18n="why">Why Choose NISECLAT?</h2>
+ </div>
+ <div class="benefits">
+  <div class="benefit"><div class="symbol">✧</div><h3 data-i18n="b1">Thoughtful Selection</h3><p data-i18n="b1t">Products selected with care and attention.</p></div>
+  <div class="benefit"><div class="symbol">◇</div><h3 data-i18n="b2">Simple Routines</h3><p data-i18n="b2t">Everyday essentials made easy to explore.</p></div>
+  <div class="benefit"><div class="symbol">♡</div><h3 data-i18n="b3">Care & Comfort</h3><p data-i18n="b3t">A calm and welcoming shopping experience.</p></div>
+ </div>
+</section>
+
+<section class="newsletter" id="contact">
+ <h2 data-i18n="newsTitle">Stay in the NISECLAT World</h2>
+ <p data-i18n="newsText">Get updates about our latest collections and news.</p>
+ <form onsubmit="subscribe(event)">
+  <input type="email" required data-i18n-placeholder="email" placeholder="Your email address">
+  <button class="btn" data-i18n="subscribe">SUBSCRIBE</button>
+ </form>
+ <p id="subscribeMsg" style="margin-top:15px"></p>
+</section>
+</main>
+
+<footer>
+ <div><div class="logo">NISECLAT<span>.</span></div><p data-i18n="footerText">Beauty, care and simplicity.</p></div>
+ <div><a href="#home" data-i18n="home">Home</a> &nbsp; | &nbsp; <a href="#shop" data-i18n="shop">Shop</a> &nbsp; | &nbsp; <a href="#contact" data-i18n="contact">Contact</a></div>
+ <div><p>© 2026 NISECLAT</p><p>Designed by Nexora Studio</p><p>Concept project — نموذج تجريبي</p></div>
+</footer>
+
+<div class="modal-bg" id="modalBg" onclick="backdropClose(event)">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const productsData=[
+ {id:1,name:"Sérum Vitamine C 30 ml",category:"skincare",price:89,tag:"ÉCLAT",image:"https://niseclat.com/assets/images/packs-niseclat.png",imageClass:"crop",imageStyle:"left:-16%;top:-80%",desc:"Sérum Vitamine C NISECLAT 30 ml, visible sur la photo officielle de la collection."},
+ {id:2,name:"Écran solaire SPF 50+",category:"protection",price:120,tag:"PROTECTION",image:"https://niseclat.com/assets/images/packs-niseclat.png",imageClass:"crop",imageStyle:"left:-58%;top:-70%",desc:"Fluide solaire NISECLAT SPF 50+, présenté sur le visuel officiel de la collection."},
+ {id:3,name:"Sérum Acide Hyaluronique 30 ml",category:"hydration",price:149,tag:"HYDRATATION",image:"https://niseclat.com/assets/images/packs-niseclat.png",imageClass:"crop",imageStyle:"left:-100%;top:-80%",desc:"Sérum à l’acide hyaluronique NISECLAT 30 ml, visible sur le pack officiel."},
+ {id:4,name:"Gel Nettoyant CleanSant",category:"cleanse",price:169,tag:"NETTOYAGE",image:"https://niseclat.com/assets/images/packs-niseclat.png",imageClass:"crop",imageStyle:"left:-136%;top:-65%",desc:"Gel nettoyant moussant NISECLAT 3 Actions, visible sur le visuel officiel."},
+ {id:5,name:"Savon au lait de chèvre",category:"skincare",price:109,tag:"DOUCEUR",image:"https://niseclat.com/assets/images/packs-niseclat.png",imageClass:"crop",imageStyle:"left:-196%;top:-87%",desc:"Savon au lait de chèvre NISECLAT, visible avec son emballage sur la photo officielle."},
+ {id:6,name:"Pack NISECLAT",category:"skincare",price:529,tag:"RITUEL",image:"https://niseclat.com/assets/images/home-hero.png",desc:"Pack NISECLAT."}
+];
+
+const translations={
+ en:{top:"FREE SHIPPING ON ORDERS OVER 500 DH",home:"Home",shop:"Shop",about:"About",contact:"Contact",eyebrow:"THE ART OF SELF CARE",heroTitle:"Discover Your Natural Glow",heroText:"Explore our carefully selected collection of beauty and skincare essentials.",shopNow:"DISCOVER THE COLLECTION",collection:"OUR COLLECTION",featured:"Featured Products",featuredText:"Explore the NISECLAT collection.",priceNote:"Prices in DH.",all:"All",skincare:"Éclat",hydration:"Hydration",cleanse:"Cleansing",protection:"Sun protection",priceOnRequest:"Price on request",search:"Search products...",ourStory:"OUR STORY",aboutTitle:"A Little More Care, Every Day.",aboutText:"NISECLAT is a concept brand built around simple routines, thoughtful products and the little moments of self-care that make every day special.",explore:"EXPLORE PRODUCTS",promise:"THE NISECLAT PROMISE",why:"Why Choose NISECLAT?",b1:"Thoughtful Selection",b1t:"Products selected with care and attention.",b2:"Simple Routines",b2t:"Everyday essentials made easy to explore.",b3:"Care & Comfort",b3t:"A calm and welcoming shopping experience.",newsTitle:"Stay in the NISECLAT World",newsText:"Get updates about our latest collections and news.",email:"Your email address",subscribe:"SUBSCRIBE",footerText:"Beauty, care and simplicity.",add:"ADD TO CART",details:"VIEW DETAILS",empty:"No products found.",cart:"Your Shopping Cart",wishlist:"Your Wishlist",total:"Total",emptyCart:"Your cart is empty.",emptyWish:"Your wishlist is empty.",remove:"Remove",added:"Added to cart!",subscribed:"Thank you! This is a demo subscription.",category:{skincare:"Éclat",hydration:"Hydration",cleanse:"Cleansing",protection:"Sun protection"},product:"Product details",continue:"CONTINUE SHOPPING",orderWhatsApp:"SEND ORDER ON WHATSAPP",orderHint:"Your order will be sent to WhatsApp. Add your name and delivery address in the message."},
+ fr:{top:"LIVRAISON OFFERTE DÈS 500 DH",home:"Accueil",shop:"Boutique",about:"À propos",contact:"Contact",eyebrow:"L'ART DU SOIN DE SOI",heroTitle:"Révélez votre éclat naturel",heroText:"Découvrez notre sélection de produits de beauté et de soins.",shopNow:"DÉCOUVRIR LA COLLECTION",collection:"NOTRE COLLECTION",featured:"Nos produits",featuredText:"Découvrez la collection NISECLAT.",priceNote:"Prix communiqués pour les produits, en DH.",all:"Tout",skincare:"Éclat",hydration:"Hydratation",cleanse:"Nettoyage",protection:"Protection solaire",priceOnRequest:"Prix sur demande",search:"Rechercher un produit...",ourStory:"NOTRE HISTOIRE",aboutTitle:"Un peu plus de soin, chaque jour.",aboutText:"NISECLAT est une marque concept autour de routines simples, de produits choisis avec attention et de petits moments de bien-être.",explore:"DÉCOUVRIR",promise:"LA PROMESSE NISECLAT",why:"Pourquoi choisir NISECLAT ?",b1:"Sélection soignée",b1t:"Des produits choisis avec attention.",b2:"Routines simples",b2t:"Des essentiels faciles à découvrir.",b3:"Soin & confort",b3t:"Une expérience d'achat agréable.",newsTitle:"Entrez dans l'univers NISECLAT",newsText:"Recevez les nouveautés et actualités de nos collections.",email:"Votre adresse e-mail",subscribe:"S'INSCRIRE",footerText:"Beauté, soin et simplicité.",add:"AJOUTER AU PANIER",details:"VOIR DÉTAILS",empty:"Aucun produit trouvé.",cart:"Votre panier",wishlist:"Vos favoris",total:"Total",emptyCart:"Votre panier est vide.",emptyWish:"Votre liste est vide.",remove:"Supprimer",added:"Ajouté au panier !",subscribed:"Merci ! Abonnement de démonstration.",category:{skincare:"Éclat",hydration:"Hydratation",cleanse:"Nettoyage",protection:"Protection solaire"},product:"Détails du produit",continue:"CONTINUER",orderWhatsApp:"COMMANDER SUR WHATSAPP",orderHint:"Votre commande sera envoyée sur WhatsApp. Ajoutez votre nom et votre adresse de livraison dans le message."},
+ ar:{top:"توصيل مجاني للطلبات التي تتجاوز 500 درهم",home:"الرئيسية",shop:"المتجر",about:"من نحن",contact:"اتصل بنا",eyebrow:"فن العناية بالنفس",heroTitle:"اكتشفي مجموعتنا للعناية اليومية",heroText:"اكتشفي مجموعتنا المختارة من منتجات العناية والجمال.",shopNow:"اكتشفي المجموعة",collection:"مجموعتنا",featured:"منتجات مميزة",featuredText:"اكتشفي مجموعة منتجات NISECLAT.",priceNote:"الأثمنة بالدرهم المغربي.",all:"الكل",skincare:"الإشراقة",hydration:"الترطيب",cleanse:"التنظيف",protection:"الحماية من الشمس",priceOnRequest:"السعر عند الطلب",search:"ابحثي عن منتج...",ourStory:"قصتنا",aboutTitle:"المزيد من العناية كل يوم.",aboutText:"NISECLAT علامة تجريبية تهتم بالروتين البسيط والمنتجات المختارة بعناية ولحظات العناية اليومية.",explore:"اكتشفي المنتجات",promise:"وعد NISECLAT",why:"لماذا تختارين NISECLAT؟",b1:"اختيار بعناية",b1t:"منتجات مختارة باهتمام.",b2:"روتين بسيط",b2t:"أساسيات يومية سهلة الاكتشاف.",b3:"العناية والراحة",b3t:"تجربة تسوق هادئة ومريحة.",newsTitle:"انضمي إلى عالم NISECLAT",newsText:"توصلي بآخر أخبار ومجموعات المتجر.",email:"بريدك الإلكتروني",subscribe:"اشتراك",footerText:"الجمال والعناية والبساطة.",add:"أضيفي إلى السلة",details:"التفاصيل",empty:"لم يتم العثور على منتجات.",cart:"سلة المشتريات",wishlist:"المفضلة",total:"المجموع",emptyCart:"سلة المشتريات فارغة.",emptyWish:"قائمة المفضلة فارغة.",remove:"حذف",added:"تمت الإضافة إلى السلة!",subscribed:"شكراً لك! هذا اشتراك تجريبي.",category:{skincare:"الإشراقة",hydration:"الترطيب",cleanse:"التنظيف",protection:"الحماية من الشمس"},product:"تفاصيل المنتج",continue:"مواصلة التسوق",orderWhatsApp:"إرسال الطلب عبر واتساب",orderHint:"غادي يتصيفط الطلب لواتساب. زيد الاسم وعنوان التوصيل فالرسالة."}
+};
+
+let lang="fr",activeCategory="all",searchText="";
+let cart=JSON.parse(localStorage.getItem("niseclatCart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("niseclatWish")||"[]");
+const $=id=>document.getElementById(id);
+const t=key=>translations[lang][key]||key;
+const money=n=>n==null?t("priceOnRequest"):n.toLocaleString("fr-FR")+" DH";
+const save=()=>{localStorage.setItem("niseclatCart",JSON.stringify(cart));localStorage.setItem("niseclatWish",JSON.stringify(wishlist));updateCounts()};
+function updateCounts(){
+ $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ $("wishCount").textContent=wishlist.length;
+}
+function renderProducts(){
+ const list=productsData.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&
+ (p.name.toLowerCase().includes(searchText)||p.desc.toLowerCase().includes(searchText)));
+ $("resultCount").textContent=list.length;
+ $("products").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="product-img">
+   <img class="${p.imageClass||''}" style="${p.imageStyle||''}" src="${p.image}" alt="${p.name}" loading="lazy">
+   ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+   <button class="heart ${wishlist.includes(p.id)?"active":""}" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
+  </div>
+  <div class="product-info">
+   <small>${t(p.category)}</small>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="product-bottom">
+    <span class="price">${money(p.price)}</span>
+    <button class="add" onclick="addToCart(${p.id})">${t("add")}</button>
+   </div>
+   <button onclick="showDetails(${p.id})" style="margin-top:12px;background:none;border:0;color:var(--gold);font-size:11px">${t("details")} →</button>
+  </div>
+ </article>`).join(""):`<div class="empty">${t("empty")}</div>`;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.cat===activeCategory));
+}
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id,qty:1});
+ save();alert(t("added"));
+}
+function toggleWish(id){
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ save();renderProducts();
+}
+function showModal(content){$("modalContent").innerHTML=content;$("modalBg").classList.add("show")}
+function closeModal(){$("modalBg").classList.remove("show")}
+function backdropClose(e){if(e.target===$("modalBg"))closeModal()}
+function showDetails(id){
+ const p=productsData.find(x=>x.id===id);
+ showModal(`<div class="detail"><img src="${p.image}" alt="${p.name}"><div><small style="color:var(--gold)">${t(p.category)}</small><h2>${p.name}</h2><p>${p.desc}</p><h3>${money(p.price)}</h3><br><button class="btn" onclick="addToCart(${id})">${t("add")}</button></div></div>`);
+}
+function openCart(){
+ let total=0;
+ const rows=cart.map(item=>{
+  const p=productsData.find(x=>x.id===item.id);if(!p)return "";
+  total+=p.price*item.qty;
+  return `<div class="cart-row"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${item.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeCart(${p.id})">${t("remove")}</button></div>`;
+ }).join("");
+ const totalText=cart.some(item=>{const p=productsData.find(x=>x.id===item.id);return p&&p.price==null})?t("priceOnRequest"):money(total);
+ showModal(`<h2 style="font:normal 30px Georgia;margin-bottom:15px">${t("cart")}</h2>${rows||`<p class="empty">${t("emptyCart")}</p>`}${rows?`<div class="total"><span>${t("total")}</span><span>${totalText}</span></div><p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px">${t("orderHint")}</p><button class="btn" style="width:100%" onclick="sendWhatsAppOrder()">${t("orderWhatsApp")}</button>`:""}`);
+}
+function sendWhatsAppOrder(){
+ if(!cart.length)return;
+ const lines=cart.map(item=>{const p=productsData.find(x=>x.id===item.id);return p?`- ${p.name} x${item.qty} = ${money(p.price*item.qty)}`:""}).filter(Boolean);
+ const total=cart.reduce((sum,item)=>{const p=productsData.find(x=>x.id===item.id);return sum+(p&&p.price!=null?p.price*item.qty:0)},0);
+ const message=`Bonjour NISECLAT, je souhaite confirmer cette commande :\n\n${lines.join("\n")}\n\nTotal : ${money(total)}\n\nNom :\nVille :\nAdresse de livraison :`;
+ const phone="212661382156";
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank");
+}
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);if(!item)return;
+ item.qty+=amount;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ save();openCart();
+}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();openCart()}
+function openWishlist(){
+ const items=wishlist.map(id=>productsData.find(p=>p.id===id)).filter(Boolean);
+ showModal(`<h2 style="font:normal 30px Georgia;margin-bottom:15px">${t("wishlist")}</h2>${items.length?items.map(p=>`<div class="cart-row"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)}</small><br><button class="add" style="margin-top:8px" onclick="addToCart(${p.id})">${t("add")}</button></div><button class="remove" onclick="toggleWish(${p.id});openWishlist()">${t("remove")}</button></div>`).join(""):`<p class="empty">${t("emptyWish")}</p>`}`);
+}
+function applyLanguage(){
+ const d=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;el.placeholder=d[k]||""});
+ renderProducts();
+}
+$("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
+$("categories").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-cat]");if(!b)return;
+ activeCategory=b.dataset.cat;renderProducts();
+});
+$("search").addEventListener("input",e=>{searchText=e.target.value.toLowerCase().trim();renderProducts()});
+function subscribe(e){
+ e.preventDefault();$("subscribeMsg").textContent=t("subscribed");e.target.reset();
+}
+applyLanguage();updateCounts();
+</script>
+</body>
+</html>
